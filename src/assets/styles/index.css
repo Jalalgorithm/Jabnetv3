@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+/* Brand palette + fonts live in tailwind.config.js */
+@config '../../../tailwind.config.js';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+  body {
+    @apply bg-white font-sans text-brand-ink antialiased;
+    line-height: 1.65;
+  }
+  :focus-visible {
+    outline: 3px solid #2957a466;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Red-dash eyebrow label used above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-[11px] font-extrabold tracking-[0.16em] uppercase text-brand-red-dark;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-0.5 w-[18px] rounded-sm bg-brand-red;
+  }
+
+  /* Decorative red arc behind the hero photo (echoes the logo crescent) */
+  .hero-arc {
+    position: absolute;
+    right: -24px;
+    top: -24px;
+    width: 56%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 8px solid transparent;
+    border-top-color: #E93338;
+    border-right-color: #E93338;
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+  @media (max-width: 640px) {
+    .hero-arc { right: -10px; top: -12px; width: 40%; border-width: 6px; }
+  }
+
+  .cta-ring::after {
+    content: '';
+    position: absolute;
+    right: -70px;
+    top: -70px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 24px solid transparent;
+    border-bottom-color: #E93338;
+    border-left-color: #E93338;
+    opacity: 0.85;
+    transform: rotate(20deg);
+  }
+  @media (max-width: 640px) {
+    .cta-ring::after { display: none; }
+  }
+
+  /* Scroll-reveal (toggled by <Reveal>) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+}
