@@ -20,8 +20,29 @@ export const STRIP_ITEMS = [
   'Power Engineering',
   'Transformers & Switchgear',
   'Diesel Generators',
-  'Sango Ota, Ogun State',
 ] as const;
+
+export const ABOUT_SERVICES =
+  'We supply and install transformers, feeder pillars, low voltage switchgear and distribution panels, motor control centres, AMF panels and automatic changeovers. We also handle mechanical installation and diesel generator sales and maintenance.';
+
+export const ENQUIRY_COPY = {
+  instructions: 'Complete all six fields, then choose WhatsApp or email to open a draft of your enquiry.',
+  invalid: 'Please check the highlighted fields before sending your enquiry.',
+  errors: {
+    name: 'Please enter your name.',
+    company: 'Please enter your company or facility name.',
+    email: 'Please enter your email address.',
+    emailFormat: 'Enter a valid email address, such as you@example.com.',
+    phone: 'Please enter your phone number.',
+    phoneFormat: 'Enter a valid phone number, such as 0802 123 4567 or +234 802 123 4567.',
+    service: 'Please choose a service.',
+    details: 'Please describe your project and include the site location.',
+  },
+  draft: {
+    whatsapp: 'Send the prepared message in WhatsApp to deliver your enquiry.',
+    email: 'Send the prepared message from your email app to deliver your enquiry.',
+  },
+};
 
 /** Grouped from the "Nature of Business" list in the company profile. */
 export const SERVICES: ServiceItem[] = [

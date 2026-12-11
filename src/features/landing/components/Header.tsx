@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import logo from '@/assets/brand/JNF_Logo_Full.svg';
+import logo from '@/assets/brand/JNF_Logo_Header.svg';
 import { ButtonLink, CloseIcon, MenuIcon } from '@/components/ui';
 import { useMediaQuery, useScrollY } from '@/hooks';
-import { COMPANY } from '@/lib/company';
+import { COMPANY, FULL_ADDRESS, MAPS_URL } from '@/lib/company';
 import { useUiStore } from '@/stores/uiStore';
-import { cn } from '@/utils';
+import { cn, formatNgPhone, toInternationalNg } from '@/utils';
 import { NAV_ITEMS } from '../data/content';
 import { useActiveSection } from '../hooks/useActiveSection';
 
@@ -28,18 +28,25 @@ export const Header = () => {
 
   return (
     <>
+      <div className="bg-brand-navy text-xs font-semibold text-white">
+        <ul aria-label="Company contact information" className="mx-auto flex w-[min(1180px,92%)] flex-wrap items-center justify-center gap-x-5 gap-y-1 py-2 text-center sm:justify-start">
+          <li><a className="hover:underline" href={`tel:+${toInternationalNg(COMPANY.phones[0])}`}>{formatNgPhone(COMPANY.phones[0])}</a></li>
+          <li><a className="hover:underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+          <li className="ml-auto text-right"><a className="hover:underline" href={MAPS_URL} target="_blank" rel="noopener noreferrer">{FULL_ADDRESS}</a></li>
+        </ul>
+      </div>
       <header
         className={cn(
           'sticky top-0 z-20 border-b border-brand-line bg-white/95 backdrop-blur-md transition-shadow',
           scrolled && 'shadow-[0_10px_30px_-20px_rgba(11,27,58,.45)]',
         )}
       >
-        <div className="mx-auto flex min-h-[74px] w-[min(1180px,92%)] items-center justify-between gap-4 min-[900px]:min-h-[82px]">
+        <div className="mx-auto flex min-h-[84px] w-[min(1180px,92%)] items-center justify-between gap-3 min-[900px]:min-h-[92px] lg:gap-4">
           <a href="#home" className="shrink-0" aria-label={`${COMPANY.name} home`}>
-            <img src={logo} alt={COMPANY.name} width={175} height={60} className="h-12 w-auto min-[900px]:h-[58px]" />
+            <img src={logo} alt={COMPANY.name} width={244} height={70} className="h-[62px] w-auto min-[900px]:h-[70px]" />
           </a>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 text-[13px] font-bold text-[#34465a] min-[900px]:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-3 text-[13px] font-bold whitespace-nowrap text-[#34465a] min-[900px]:flex lg:gap-6">
             {NAV_ITEMS.map((item) => {
               const isActive = active === item.href.slice(1);
               return (

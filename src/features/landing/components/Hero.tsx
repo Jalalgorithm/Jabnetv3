@@ -46,7 +46,7 @@ export const Hero = () => (
           <img
             src={IMAGES.electrical}
             alt="Industrial electrical switchgear and power distribution panels"
-            className="h-[260px] w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03] sm:h-[350px] lg:h-[430px]"
+            className="hero-photo h-[260px] w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03] sm:h-[350px] lg:h-[430px]"
             fetchPriority="high"
           />
           <div className="absolute bottom-4 left-4 z-[2] rounded-md border-l-4 border-brand-red bg-white px-4 py-3 text-xs font-extrabold shadow-[0_7px_24px_#0002]">

@@ -9,21 +9,22 @@ export type EnquiryChannel = 'whatsapp' | 'email';
 /** Controlled enquiry form: validation + hand-off to WhatsApp or email. */
 export const useEnquiryForm = () => {
   const [values, setValues] = useState<EnquiryValues>(EMPTY);
-  const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [sentVia, setSentVia] = useState<EnquiryChannel | null>(null);
+  const [attempted, setAttempted] = useState(false);
+  const [draftChannel, setDraftChannel] = useState<EnquiryChannel | null>(null);
+  const errors: EnquiryErrors = attempted ? validateEnquiry(values) : {};
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const field = e.target.name as keyof EnquiryValues;
-    setValues((v) => ({ ...v, [field]: e.target.value }));
-    if (errors[field]) setErrors((er) => ({ ...er, [field]: undefined }));
+    const { name, value } = e.currentTarget;
+    setValues((previous) => ({ ...previous, [name]: value }));
+    setDraftChannel(null);
   };
 
   /** Validates, then opens the chosen channel. Returns false when invalid. */
   const send = (channel: EnquiryChannel): boolean => {
     const found = validateEnquiry(values);
-    setErrors(found);
+    setAttempted(true);
     if (Object.keys(found).length > 0) {
-      setSentVia(null);
+      setDraftChannel(null);
       return false;
     }
     if (channel === 'whatsapp') {
@@ -31,9 +32,9 @@ export const useEnquiryForm = () => {
     } else {
       window.location.href = enquiryMailtoUrl(values);
     }
-    setSentVia(channel);
+    setDraftChannel(channel);
     return true;
   };
 
-  return { values, errors, sentVia, onChange, send };
+  return { values, errors, draftChannel, onChange, send };
 };

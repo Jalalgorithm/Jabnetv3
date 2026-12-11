@@ -1,6 +1,6 @@
 import { Reveal } from '@/components/shared';
 import { COMPANY } from '@/lib/company';
-import { IMAGES } from '../data/content';
+import { ABOUT_SERVICES, IMAGES } from '../data/content';
 
 const PILLARS = [
   { title: 'Electrical precision', text: 'Power engineering, transformers, LV switchgear, distribution panels, MCCs and AMF panels.' },
@@ -15,7 +15,7 @@ export const About = () => (
           src={IMAGES.mechanical}
           alt="Industrial mechanical equipment, motors and process piping"
           loading="lazy"
-          className="h-[260px] w-full rounded-2xl object-cover shadow-[0_16px_40px_#0B1B3A20] sm:h-[390px]"
+          className="about-photo h-[260px] w-full rounded-2xl object-cover shadow-[0_16px_40px_#0B1B3A20] sm:h-[390px]"
         />
       </Reveal>
       <Reveal delay={70}>
@@ -28,9 +28,7 @@ export const About = () => (
           safety, technical precision and dependable field execution for industrial and commercial facilities.
         </p>
         <p className="text-sm text-brand-muted">
-          From our base at {COMPANY.address.street}, {COMPANY.address.city}, we supply and install transformers, feeder
-          pillars, low voltage switchgear and distribution panels, motor control centres, AMF panels and automatic
-          changeovers. We also handle mechanical installation and diesel generator sales and maintenance.
+          {ABOUT_SERVICES}
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {PILLARS.map((p) => (
