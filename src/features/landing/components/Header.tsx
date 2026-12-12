@@ -29,10 +29,22 @@ export const Header = () => {
   return (
     <>
       <div className="bg-brand-navy text-xs font-semibold text-white">
-        <ul aria-label="Company contact information" className="mx-auto flex w-[min(1180px,92%)] flex-wrap items-center justify-center gap-x-5 gap-y-1 py-2 text-center sm:justify-start">
-          <li><a className="hover:underline" href={`tel:+${toInternationalNg(COMPANY.phones[0])}`}>{formatNgPhone(COMPANY.phones[0])}</a></li>
-          <li><a className="hover:underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
-          <li className="ml-auto text-right"><a className="hover:underline" href={MAPS_URL} target="_blank" rel="noopener noreferrer">{FULL_ADDRESS}</a></li>
+        <ul aria-label="Company contact information" className="mx-auto grid w-[min(1180px,92%)] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 sm:flex sm:flex-wrap sm:gap-x-5 sm:gap-y-1 sm:py-2">
+          <li>
+            <a className="inline-block py-2 hover:underline sm:inline sm:py-0" href={`tel:+${toInternationalNg(COMPANY.phones[0])}`}>
+              {formatNgPhone(COMPANY.phones[0])}
+            </a>
+          </li>
+          <li className="text-right sm:text-left">
+            <a className="inline-block py-2 [overflow-wrap:anywhere] hover:underline sm:inline sm:py-0" href={`mailto:${COMPANY.email}`}>
+              {COMPANY.email}
+            </a>
+          </li>
+          <li className="col-span-2 border-t border-white/15 text-right sm:ml-auto sm:border-0">
+            <a className="inline-block py-2 hover:underline sm:inline sm:py-0" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+              {FULL_ADDRESS}
+            </a>
+          </li>
         </ul>
       </div>
       <header

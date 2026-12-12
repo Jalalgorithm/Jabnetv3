@@ -30,6 +30,7 @@ _None in progress._
 - Playwright: 2 workers and a 300s webServer timeout. This machine is slow, and more parallel workers make the scroll tests flaky.
 
 ## Completed
+- 2026-12-11: Spaced out the mobile contact bar with phone and email on the first row and the right-aligned address below a divider. Verified all four Chrome projects and visually checked the 360px header.
 - 2026-12-11: Moved the slim contact bar address to the right edge, including on its own row at 360px. Verified in all Chrome viewport projects and visually checked the 360px screenshot.
 - 2026-12-11: Enlarged both lines of the navbar wordmark beside the emblem. Verified all four viewport projects in Chrome and visually checked the desktop and 360px headers.
 - 2026-12-11: Enlarged the navbar logo, restored the contact bar, removed the location from the post-hero strip and About copy, graded both template photos, and required all six enquiry fields for email and WhatsApp drafts. Verified the build, four viewport projects, focused Google Chrome checks, and mobile screenshots.
@@ -60,3 +61,6 @@ _None in progress._
 - 2026-12-11 [codex] Confirmed a clean baseline and aligned the address to the right of the contact bar, including a wrapped mobile row — Header.tsx, e2e/landing.spec.ts — verification pending
 - 2026-12-11 [codex] Production build and desktop/tablet right-edge assertions passed — Google Chrome Playwright — mobile checks running
 - 2026-12-11 [codex] Visually confirmed the right-aligned address at 360px; Chrome suite finished with 63 passing and one expected skip — Playwright, test-results — done
+- 2026-12-11 [codex] Passed baseline typecheck, then replaced the mobile contact bar's automatic wrapping with spaced phone/email columns, a divider and a dedicated address row — Header.tsx, e2e/landing.spec.ts — verification pending
+- 2026-12-11 [codex] Production build passed and the 360px Chrome screenshot shows separate, readable contact rows — test-results/contact-bar-mobile-spaced.png — full suite running
+- 2026-12-11 [codex] Verified mobile link spacing and no overflow; Chrome suite completed with 63 passing and one expected skip — Playwright — done

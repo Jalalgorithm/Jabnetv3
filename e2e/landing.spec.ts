@@ -18,14 +18,25 @@ test('renders brand, title and every section', async ({ page }) => {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   const topBar = page.getByRole('list', { name: 'Company contact information' });
-  await expect(topBar.getByRole('link', { name: '0802 372 2940' })).toHaveAttribute('href', 'tel:+2348023722940');
-  await expect(topBar.getByRole('link', { name: 'jabnetnigent@gmail.com' })).toHaveAttribute('href', 'mailto:jabnetnigent@gmail.com');
+  const phone = topBar.getByRole('link', { name: '0802 372 2940' });
+  const email = topBar.getByRole('link', { name: 'jabnetnigent@gmail.com' });
+  await expect(phone).toHaveAttribute('href', 'tel:+2348023722940');
+  await expect(email).toHaveAttribute('href', 'mailto:jabnetnigent@gmail.com');
   const address = topBar.getByRole('link', { name: '74, Ijoko Road, Sango Ota, Ogun State, Nigeria' });
   await expect(address).toHaveAttribute('href', /google\.com\/maps\/search/);
   const barBounds = (await topBar.boundingBox())!;
   const addressBounds = (await address.boundingBox())!;
   expect(barBounds.y).toBeLessThan(logoBounds.y);
   expect(addressBounds.x + addressBounds.width).toBeCloseTo(barBounds.x + barBounds.width, 0);
+  if ((page.viewportSize()?.width ?? 1366) < 640) {
+    const phoneBounds = (await phone.boundingBox())!;
+    const emailBounds = (await email.boundingBox())!;
+    expect(phoneBounds.y).toBeCloseTo(emailBounds.y, 0);
+    expect(phoneBounds.x + phoneBounds.width + 16).toBeLessThanOrEqual(emailBounds.x);
+    expect(emailBounds.y + emailBounds.height).toBeLessThan(addressBounds.y);
+    expect(phoneBounds.height).toBeGreaterThanOrEqual(32);
+    expect(addressBounds.height).toBeGreaterThanOrEqual(32);
+  }
   await expect(page.locator('main > div').first()).not.toContainText('Sango Ota');
   await expect(page.locator('#about')).not.toContainText('Sango Ota');
   await expect(page.getByRole('img', { name: /industrial electrical switchgear/i })).toHaveCSS('filter', /saturate\(1\.45\)/);
